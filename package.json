@@ -13,6 +13,7 @@
     "build:example": "node scripts/build.mjs --advisories test/fixtures/advisories --out dist --example",
     "preview": "node scripts/serve.mjs dist",
     "hash": "node scripts/hash.mjs",
+    "deploy": "npm run build && npx --yes wrangler@4.171.0 deploy",
     "test": "node --test test/*.test.mjs"
   }
 }

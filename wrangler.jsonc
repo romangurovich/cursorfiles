@@ -1,0 +1,17 @@
+// Cloudflare Worker that serves the static site from dist/.
+// Build first (npm run build), then deploy (npm run deploy).
+{
+  "$schema": "https://unpkg.com/wrangler@4.171.0/config-schema.json",
+  "name": "cursorfiles",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./dist",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  },
+  "workers_dev": false,
+  "routes": [
+    { "pattern": "cursorfiles.com", "custom_domain": true },
+    { "pattern": "www.cursorfiles.com", "custom_domain": true }
+  ]
+}

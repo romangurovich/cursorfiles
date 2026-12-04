@@ -35,14 +35,21 @@ npm run validate         # check every advisory
 npm run build:example    # build dist/ with example data
 npm run preview          # serve dist/ at http://localhost:4173
 npm run build            # build dist/ from advisories/
+npm run deploy           # build and deploy to cursorfiles.com (Node 22.12+)
 ```
 
-The site is static: HTML pages, a JSON API and an RSS feed, with no server code. Pushes to `main` deploy to GitHub Pages through [`.github/workflows/pages.yml`](.github/workflows/pages.yml).
+## Hosting
 
-## Before the first deploy
+The site is static: HTML pages, a JSON API and an RSS feed, with no server code. It is served by a Cloudflare Worker with static assets, configured in [`wrangler.jsonc`](wrangler.jsonc), on `cursorfiles.com` and `www.cursorfiles.com`. The build writes a `_headers` file that adds security headers to every response and lets other sites read the API.
 
-- Turn on private vulnerability reporting in the repository's security settings. The "Report a file" page links to it.
-- In the repository's Pages settings, choose GitHub Actions as the source and add `cursorfiles.com` as the custom domain.
+`npm run deploy` runs a pinned Wrangler 4 through `npx`, so nothing is added to the project. It needs Node 22.12 or later and a `wrangler login`.
+
+Pushes to `main` deploy automatically through [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) once these repository secrets exist:
+
+- `CLOUDFLARE_API_TOKEN`: an API token made from the "Edit Cloudflare Workers" template
+- `CLOUDFLARE_ACCOUNT_ID`: the Cloudflare account ID
+
+Without them, the workflow still runs the tests and skips the deploy.
 
 ## Contributing
 

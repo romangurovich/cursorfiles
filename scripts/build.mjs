@@ -96,6 +96,7 @@ export async function build({ advisoriesDir, outDir, example = false, config }) 
 
   await write('feed.xml', render.rssFeed({ advisories, config }));
   await write('robots.txt', 'User-agent: *\nAllow: /\n');
+  await write('_headers', render.headersFile());
 
   // Assets
   await mkdir(join(outDir, 'assets'), { recursive: true });

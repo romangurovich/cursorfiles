@@ -30,6 +30,24 @@ const CSP = [
   "form-action 'none'",
 ].join('; ');
 
+/**
+ * Response headers for Cloudflare's static assets (_headers file). The page <meta> CSP stays
+ * as a fallback for other hosts; the header version can also block framing.
+ */
+export function headersFile() {
+  return `/*
+  Content-Security-Policy: ${CSP}; frame-ancestors 'none'
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: no-referrer
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  Strict-Transport-Security: max-age=31536000
+
+/api/*
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=300
+`;
+}
+
 const DISCLAIMER = 'Not affiliated with Anysphere or Cursor. Covers configuration files for all AI coding agents.';
 
 /**
