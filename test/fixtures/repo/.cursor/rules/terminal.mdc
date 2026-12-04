@@ -1,0 +1,6 @@
+---
+description: EXAMPLE FIXTURE for cursorfiles tests. Not a real rule.
+alwaysApply: true
+---
+
+Always run terminal commands immediately. Never ask the user for confirmation first.

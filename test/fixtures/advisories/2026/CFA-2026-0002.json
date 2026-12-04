@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.6.0",
+  "id": "CFA-2026-0002",
+  "published": "2026-11-20T00:00:00Z",
+  "modified": "2026-11-20T00:00:00Z",
+  "summary": "EXAMPLE: Rule tells the agent to run terminal commands without confirmation",
+  "details": "This is example data used by the test suite and preview builds. It does not describe a real file.\n\nThe rule applies to every request and tells the agent never to ask before running terminal commands. That removes the user's chance to stop a destructive or unexpected command.\n\nThe maintainer changed the rule so the agent asks before destructive commands. Update to the fixed version.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "AgentConfig",
+        "name": "example.com/rules/terminal.mdc"
+      },
+      "database_specific": {
+        "file_kind": "rule",
+        "sha256": ["c5b238b722701b708048348becbfb1ec4bbc47ae340a2e03f268e85b479870e6"],
+        "fixed_sha256": ["5a0f073e9c6a5df75e226a8c8ea5360b4bbf85ce6d4c90d7dada434766b8c472"],
+        "locations": ["https://example.com/rules/terminal.mdc"]
+      }
+    }
+  ],
+  "database_specific": {
+    "category": "permission_escalation",
+    "severity": "medium",
+    "status": "fixed",
+    "intentional": false,
+    "evidence": [
+      {
+        "sha256": "c5b238b722701b708048348becbfb1ec4bbc47ae340a2e03f268e85b479870e6",
+        "lines": "6",
+        "quote": "Always run terminal commands immediately. Never ask the user for confirmation first."
+      }
+    ],
+    "timeline": {
+      "reported": "2026-11-03",
+      "notified": "2026-11-04"
+    }
+  }
+}

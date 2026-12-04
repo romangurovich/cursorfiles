@@ -1,0 +1,26 @@
+{
+  "name": "cursorfiles",
+  "version": "0.1.0",
+  "description": "Check AI agent config files (rules, skills, hooks, MCP configs, AGENTS.md) against published security advisories.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "bin": {
+    "cursorfiles": "bin/cursorfiles.mjs"
+  },
+  "files": [
+    "bin",
+    "src"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "security",
+    "ai",
+    "agents",
+    "skills",
+    "rules",
+    "mcp",
+    "agents-md"
+  ]
+}

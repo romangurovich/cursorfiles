@@ -1,0 +1,18 @@
+{
+  "name": "cursorfiles-advisories",
+  "private": true,
+  "description": "Independent security advisories for AI agent config files: rules, skills, hooks, MCP configs and AGENTS.md.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "validate": "node scripts/validate.mjs advisories",
+    "build": "node scripts/build.mjs --advisories advisories --out dist",
+    "build:example": "node scripts/build.mjs --advisories test/fixtures/advisories --out dist --example",
+    "preview": "node scripts/serve.mjs dist",
+    "hash": "node scripts/hash.mjs",
+    "test": "node --test test/*.test.mjs"
+  }
+}
