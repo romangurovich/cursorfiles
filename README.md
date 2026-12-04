@@ -41,7 +41,6 @@ The site is static: HTML pages, a JSON API and an RSS feed, with no server code.
 
 ## Before the first deploy
 
-- Set `repoUrl` in [`site.config.json`](site.config.json) to this repository's URL.
 - Turn on private vulnerability reporting in the repository's security settings. The "Report a file" page links to it.
 - In the repository's Pages settings, choose GitHub Actions as the source and add `cursorfiles.com` as the custom domain.
 
